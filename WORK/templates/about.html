@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - CyberScan Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-shield-alt" style="color:#3B82F6;"></i>
+                <span>CyberScan</span>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="/dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li><a href="/new-assessment"><i class="fas fa-plus-circle"></i><span>New Assessment</span></a></li>
+                <li><a href="/history"><i class="fas fa-history"></i><span>History</span></a></li>
+                <li><a href="/reports"><i class="fas fa-file-export"></i><span>Reports</span></a></li>
+                <li><a href="/settings"><i class="fas fa-cog"></i><span>Settings</span></a></li>
+                <li><a href="/about" class="active"><i class="fas fa-info-circle"></i><span>About</span></a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div>v2.0.0</div>
+                <div style="font-size:11px; margin-top:4px;">Engine: CyberScan 2.0</div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <div class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <span class="page-title">About</span>
+                </div>
+                <div class="topbar-right">
+                    <div class="status"><span class="dot"></span><span>Live</span></div>
+                    <span class="version">v2.0</span>
+                    <span class="time" id="clock">--:--:--</span>
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div style="text-align: center; margin-bottom: 40px;">
+                        <i class="fas fa-shield-alt" style="font-size: 64px; color: #3B82F6;"></i>
+                        <h1 style="color: #E5E7EB; margin-top: 16px;">CyberScan Terminal</h1>
+                        <p style="color: #94A3B8; font-size: 18px;">Enterprise-Grade Cybersecurity Scanner</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><i class="fas fa-info-circle"></i> Project Information</div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
+                            <div><span style="color: #94A3B8;">Version:</span> <span style="color: #E5E7EB;">2.0.0</span></div>
+                            <div><span style="color: #94A3B8;">Scanner Engine:</span> <span style="color: #E5E7EB;">CyberScan 2.0</span></div>
+                            <div><span style="color: #94A3B8;">Python Version:</span> <span style="color: #E5E7EB;">3.11+</span></div>
+                            <div><span style="color: #94A3B8;">Flask Version:</span> <span style="color: #E5E7EB;">2.3.3</span></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><i class="fas fa-cubes"></i> Installed Modules</div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px;">
+                            <div><span style="color: #94A3B8;">SSL</span> <span style="color: #22C55E;">✓</span></div>
+                            <div><span style="color: #94A3B8;">Headers</span> <span style="color: #22C55E;">✓</span></div>
+                            <div><span style="color: #94A3B8;">DNS</span> <span style="color: #22C55E;">✓</span></div>
+                            <div><span style="color: #94A3B8;">WHOIS</span> <span style="color: #22C55E;">✓</span></div>
+                            <div><span style="color: #94A3B8;">Ports</span> <span style="color: #22C55E;">✓</span></div>
+                            <div><span style="color: #94A3B8;">Technology</span> <span style="color: #22C55E;">✓</span></div>
+                            <div><span style="color: #94A3B8;">Vulnerabilities</span> <span style="color: #22C55E;">✓</span></div>
+                            <div><span style="color: #94A3B8;">JWT</span> <span style="color: #22C55E;">✓</span></div>
+                            <div><span style="color: #94A3B8;">Robots.txt</span> <span style="color: #22C55E;">✓</span></div>
+                            <div><span style="color: #94A3B8;">Compliance</span> <span style="color: #22C55E;">✓</span></div>
+                            <div><span style="color: #94A3B8;">Risk</span> <span style="color: #22C55E;">✓</span></div>
+                            <div><span style="color: #94A3B8;">Headless</span> <span style="color: #F97316;">⚠️</span></div>
+                        </div>
+                        <div style="margin-top: 12px; color: #94A3B8; font-size: 12px;">⚠️ Headless requires ChromeDriver installation</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><i class="fas fa-list"></i> Dependencies</div>
+                        <div style="font-family: monospace; color: #94A3B8; font-size: 13px; margin-top: 8px;">
+                            Flask==2.3.3<br>
+                            Flask-CORS==4.0.0<br>
+                            Flask-SQLAlchemy==3.1.1<br>
+                            requests==2.31.0<br>
+                            python-whois==0.8.0<br>
+                            dnspython==2.4.2<br>
+                            beautifulsoup4==4.12.2<br>
+                            reportlab==4.0.7<br>
+                            PyJWT==2.8.0<br>
+                            selenium==4.15.0
+                        </div>
+                    </div>
+
+                    <div class="card" style="border-color: #EF4444;">
+                        <div class="card-title" style="color: #EF4444;"><i class="fas fa-exclamation-triangle"></i> Legal Notice</div>
+                        <p style="color: #94A3B8; line-height: 1.6;">
+                            CyberScan Terminal is for <strong>educational and authorized testing only</strong>.
+                            You must have explicit written permission to scan any website you do not own.
+                            Unauthorized scanning may be illegal in your jurisdiction.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle
+        document.getElementById('themeToggle')?.addEventListener('click', function() {
+            document.body.classList.toggle('light-theme');
+        });
+
+        // Clock
+        function updateClock() {
+            const now = new Date();
+            const timeEl = document.querySelector('.topbar-right .time');
+            if (timeEl) {
+                timeEl.textContent = now.toLocaleTimeString('en-US', { hour12: false });
+            }
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>

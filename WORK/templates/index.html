@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberScan Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-shield-alt" style="color:#3B82F6;"></i>
+                <span>CyberScan</span>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="/dashboard" class="active" data-page="dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li><a href="/new-assessment" data-page="new-assessment"><i class="fas fa-plus-circle"></i><span>New Assessment</span></a></li>
+                <li><a href="/history" data-page="history"><i class="fas fa-history"></i><span>History</span></a></li>
+                <li><a href="/reports" data-page="reports"><i class="fas fa-file-export"></i><span>Reports</span></a></li>
+                <li><a href="/settings" data-page="settings"><i class="fas fa-cog"></i><span>Settings</span></a></li>
+                <li><a href="/about" data-page="about"><i class="fas fa-info-circle"></i><span>About</span></a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div>v2.0.0</div>
+                <div style="font-size:11px; margin-top:4px;">Engine: CyberScan 2.0</div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <div class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <span class="page-title" id="pageTitle">Dashboard</span>
+                </div>
+                <div class="topbar-right">
+                    <div class="status">
+                        <span class="dot"></span>
+                        <span>Live</span>
+                    </div>
+                    <span class="version">v2.0</span>
+                    <span class="time" id="clock">--:--:--</span>
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content" id="mainContent">
+                <!-- Scan Input -->
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-search"></i> New Assessment</div>
+                    <div class="scan-input-wrapper">
+                        <div class="input-group">
+                            <span class="input-icon"><i class="fas fa-globe"></i></span>
+                            <input type="text" id="targetUrl" placeholder="Enter target URL (e.g., https://example.com)">
+                        </div>
+                        <button class="btn btn-primary" id="scanBtn"><i class="fas fa-rocket"></i> Full Scan</button>
+                        <button class="btn btn-outline" id="quickBtn"><i class="fas fa-bolt"></i> Quick</button>
+                        <button class="btn btn-warning" id="simulateBtn"><i class="fas fa-flask"></i> Simulate</button>
+                    </div>
+                </div>
+
+                <!-- Results Container -->
+                <div id="resultsContainer" style="display: none;">
+                    <!-- Progress -->
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <span class="stage" id="statusText"><i class="fas fa-sync fa-spin"></i> Initializing...</span>
+                            <span class="percent" id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+                        <div class="scan-log" id="scanLog"></div>
+                    </div>
+
+                    <!-- KPI -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><div class="kpi-label">Total Findings</div><div class="kpi-value" id="kpiTotal">0</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Critical</div><div class="kpi-value critical" id="kpiCritical">0</div></div>
+                        <div class="kpi-card"><div class="kpi-label">High</div><div class="kpi-value high" id="kpiHigh">0</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Medium</div><div class="kpi-value medium" id="kpiMedium">0</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Low</div><div class="kpi-value low" id="kpiLow">0</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Risk Score</div><div class="kpi-value" id="riskScore" style="font-size:32px;">--</div></div>
+                    </div>
+
+                    <!-- Two-col cards -->
+                    <div class="two-col">
+                        <div class="card"><div class="card-title">🔒 Security Headers</div><div id="headersList">Loading...</div></div>
+                        <div class="card"><div class="card-title">🔐 SSL/TLS</div><div id="sslInfo">Loading...</div></div>
+                        <div class="card"><div class="card-title">🌐 Open Ports</div><div id="portsList">Loading...</div></div>
+                        <div class="card"><div class="card-title">📡 DNS Records</div><div id="dnsInfo">Loading...</div></div>
+                        <div class="card"><div class="card-title">🧠 Technology</div><div id="techInfo">Loading...</div></div>
+                        <div class="card"><div class="card-title">🛡️ WAF</div><div id="wafInfo">Loading...</div></div>
+                        <div class="card"><div class="card-title">📄 Robots.txt</div><div id="robotsInfo">Loading...</div></div>
+                        <div class="card"><div class="card-title">📋 OWASP Mapping</div><div id="owaspInfo">Loading...</div></div>
+                        <div class="card"><div class="card-title">✅ Compliance</div><div id="complianceInfo">Loading...</div></div>
+                    </div>
+
+                    <!-- Vulnerabilities -->
+                    <div class="card">
+                        <div class="card-title">⚠️ Vulnerabilities</div>
+                        <div id="vulnList">Loading...</div>
+                    </div>
+
+                    <!-- Export -->
+                    <div style="display:flex; justify-content:flex-end; margin-top:20px;">
+                        <div class="export-dropdown">
+                            <button id="exportBtn"><i class="fas fa-file-export"></i> Export <i class="fas fa-chevron-down"></i></button>
+                            <div class="dropdown-menu">
+                                <a href="#" data-format="pdf"><i class="fas fa-file-pdf"></i> PDF</a>
+                                <a href="#" data-format="csv"><i class="fas fa-file-csv"></i> CSV</a>
+                                <a href="#" data-format="json"><i class="fas fa-code"></i> JSON</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History -->
+                <div style="margin-top: 40px;">
+                    <h3 style="color: #E5E7EB; margin-bottom: 16px;"><i class="fas fa-history"></i> Scan History</h3>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead><tr><th>Target</th><th>Score</th><th>Time</th><th>Action</th></tr></thead>
+                            <tbody id="historyList"><tr><td colspan="4" class="text-muted text-center">No scans yet</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

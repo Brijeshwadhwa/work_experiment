@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - CyberScan Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-shield-alt" style="color:#3B82F6;"></i>
+                <span>CyberScan</span>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="/dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                <li><a href="/new-assessment"><i class="fas fa-plus-circle"></i><span>New Assessment</span></a></li>
+                <li><a href="/history"><i class="fas fa-history"></i><span>History</span></a></li>
+                <li><a href="/reports"><i class="fas fa-file-export"></i><span>Reports</span></a></li>
+                <li><a href="/settings" class="active"><i class="fas fa-cog"></i><span>Settings</span></a></li>
+                <li><a href="/about"><i class="fas fa-info-circle"></i><span>About</span></a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div>v2.0.0</div>
+                <div style="font-size:11px; margin-top:4px;">Engine: CyberScan 2.0</div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <div class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <span class="page-title">Settings</span>
+                </div>
+                <div class="topbar-right">
+                    <div class="status"><span class="dot"></span><span>Live</span></div>
+                    <span class="version">v2.0</span>
+                    <span class="time" id="clock">--:--:--</span>
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                </div>
+            </header>
+
+            <div class="content">
+                <h1 style="color: #E5E7EB; margin-bottom: 24px;">⚙️ Settings</h1>
+
+                <div class="card">
+                    <div class="card-title">Theme Preference</div>
+                    <div style="display: flex; gap: 12px; margin-top: 8px;">
+                        <button class="btn btn-primary" id="darkThemeBtn">🌙 Dark</button>
+                        <button class="btn btn-outline" id="lightThemeBtn">☀️ Light</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Scan Timeout</div>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-top: 8px;">
+                        <input type="number" id="scanTimeout" value="30" style="background: #121826; border: 1px solid #1D2735; color: #E5E7EB; padding: 8px 12px; border-radius: 6px; width: 100px;">
+                        <span style="color: #94A3B8;">seconds</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Default Scan Type</div>
+                    <div style="display: flex; gap: 12px; margin-top: 8px;">
+                        <label style="display: flex; align-items: center; gap: 8px; color: #E5E7EB;">
+                            <input type="radio" name="defaultScan" value="full" checked> Full Scan
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #E5E7EB;">
+                            <input type="radio" name="defaultScan" value="quick"> Quick Scan
+                        </label>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Export Preferences</div>
+                    <div style="display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap;">
+                        <label style="display: flex; align-items: center; gap: 8px; color: #E5E7EB;">
+                            <input type="checkbox" checked> Include Evidence
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #E5E7EB;">
+                            <input type="checkbox" checked> Include OWASP Mapping
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #E5E7EB;">
+                            <input type="checkbox" checked> Include Compliance
+                        </label>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Engine Configuration</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px;">
+                        <div><span style="color: #94A3B8;">Scanner Engine:</span> <span style="color: #E5E7EB;">CyberScan 2.0</span></div>
+                        <div><span style="color: #94A3B8;">Max Threads:</span> <span style="color: #E5E7EB;">4</span></div>
+                        <div><span style="color: #94A3B8;">Timeout:</span> <span style="color: #E5E7EB;">30s</span></div>
+                        <div><span style="color: #94A3B8;">User-Agent:</span> <span style="color: #E5E7EB; font-family: monospace;">CyberScan-Terminal/2.0</span></div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" id="saveSettingsBtn" style="margin-top: 12px;">
+                    <i class="fas fa-save"></i> Save Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('saveSettingsBtn')?.addEventListener('click', function() {
+            alert('Settings saved successfully!');
+        });
+
+        // Theme toggle
+        document.getElementById('themeToggle')?.addEventListener('click', function() {
+            document.body.classList.toggle('light-theme');
+        });
+
+        // Clock
+        function updateClock() {
+            const now = new Date();
+            const timeEl = document.querySelector('.topbar-right .time');
+            if (timeEl) {
+                timeEl.textContent = now.toLocaleTimeString('en-US', { hour12: false });
+            }
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
